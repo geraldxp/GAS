@@ -1,0 +1,105 @@
+@import "tailwindcss";
+
+/*
+ * ─────────────────────────────────────────────────────────────────────────────
+ *  BRAND DESIGN TOKENS — Gas Contracting Company Nigeria Limited
+ * ─────────────────────────────────────────────────────────────────────────────
+ *  A fresh identity built around two ideas:
+ *
+ *    brand   →  deep "engineering navy". Authoritative, institutional,
+ *               reads well for B2B/B2G audiences.
+ *    accent  →  "safety amber". A nod to high-visibility site equipment
+ *               and PPE — used sparingly for CTAs and highlights.
+ *
+ *  Tailwind v4 exposes every token below as a utility class, e.g.
+ *  `bg-brand-950`, `text-accent-400`, `border-brand-200`.
+ *  Adjust the entire site’s palette from this one block.
+ * ─────────────────────────────────────────────────────────────────────────────
+ */
+@theme {
+  /* Primary — engineering navy */
+  --color-brand-50: #f2f6fb;
+  --color-brand-100: #e1ebf6;
+  --color-brand-200: #c3d6ec;
+  --color-brand-300: #96b7dc;
+  --color-brand-400: #6293c7;
+  --color-brand-500: #3f75b0;
+  --color-brand-600: #2e5c94;
+  --color-brand-700: #274b78;
+  --color-brand-800: #1c3a61;
+  --color-brand-900: #12294d;
+  --color-brand-950: #0a1a33;
+
+  /* Accent — safety amber */
+  --color-accent-300: #fcd34d;
+  --color-accent-400: #fbbf24;
+  --color-accent-500: #f59e0b;
+  --color-accent-600: #d97706;
+
+  /* Typography — Inter is loaded in app/layout.tsx via next/font */
+  --font-sans: var(--font-inter), ui-sans-serif, system-ui, -apple-system,
+    "Segoe UI", sans-serif;
+
+  /* Film-grain jitter (used by components/shared/GrainOverlay.tsx).
+     steps() makes the noise "crackle" instead of slide. */
+  --animate-grain: grain 8s steps(10) infinite;
+}
+
+@keyframes grain {
+  0%,
+  100% {
+    transform: translate(0, 0);
+  }
+  10% {
+    transform: translate(-5%, -8%);
+  }
+  20% {
+    transform: translate(-12%, 3%);
+  }
+  30% {
+    transform: translate(6%, -10%);
+  }
+  40% {
+    transform: translate(-4%, 12%);
+  }
+  50% {
+    transform: translate(-10%, 4%);
+  }
+  60% {
+    transform: translate(12%, 0%);
+  }
+  70% {
+    transform: translate(0%, 10%);
+  }
+  80% {
+    transform: translate(3%, 12%);
+  }
+  90% {
+    transform: translate(-8%, 8%);
+  }
+}
+
+/*
+ * Decorative "blueprint grid" overlay used on dark hero/stat sections.
+ * Pure CSS — no image assets required. Apply to an absolutely-positioned,
+ * aria-hidden layer inside a `relative` dark section.
+ */
+@utility bg-blueprint-grid {
+  background-image: linear-gradient(
+      to right,
+      rgb(255 255 255 / 0.045) 1px,
+      transparent 1px
+    ),
+    linear-gradient(to bottom, rgb(255 255 255 / 0.045) 1px, transparent 1px);
+  background-size: 48px 48px;
+}
+
+/*
+ * Film-grain noise texture — an inline SVG feTurbulence tile, so it
+ * costs zero network requests (unlike a noise GIF/PNG). Rendered by
+ * components/shared/GrainOverlay.tsx at ~4% opacity over the whole site.
+ */
+@utility bg-grain {
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='200' height='200'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.85' numOctaves='2' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
+  background-size: 200px 200px;
+}
